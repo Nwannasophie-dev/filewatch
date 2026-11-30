@@ -24,3 +24,9 @@ The script prints the SHA-256 hash of every file in `test_folder`. Files are rea
 ## Demo
 
 Changing one character in `a.txt` changes its hash completely, while the other files stay the same. See the screenshots in this repo.
+![alt text](<Screenshot 2026-11-29 141821.png>)**before ![alt text](<Screenshot 2026-11-29 142321.png>)**after ![alt text](<Screenshot 2026-11-29 142449.png>)**certutil
+## Week 2: PassGuard
+Estimates password entropy (length * log2(pool_size)) and detects
+common words, keyboard sequences, repeated characters and years.
+Run: python passguard.py
+Test: pytest -v
