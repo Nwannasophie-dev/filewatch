@@ -30,3 +30,22 @@ Estimates password entropy (length * log2(pool_size)) and detects
 common words, keyboard sequences, repeated characters and years.
 Run: python passguard.py
 Test: pytest -v
+## Week 3: Safe Breach Check (k-anonymity)
+
+PassGuard now checks whether a password appeared in known data breaches using the Have I Been Pwned range API, **without ever sending the password**.
+
+### How it works
+1. Hash the password with SHA-1.
+2. Send only the first 5 characters of the hash (the prefix) to the API.
+3. The API returns all leaked hash suffixes starting with that prefix.
+4. The suffix is matched locally, so the full hash never leaves the computer.
+
+### Run
+pip install requests
+python passguard.py
+
+### Tests (work offline, network is mocked)
+python -m unittest -v
+
+### Error handling
+If offline or the request times out (5 seconds), the tool shows a friendly message instead of crashing.

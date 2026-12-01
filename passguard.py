@@ -2,6 +2,8 @@ import math
 import re
 import string
 from pathlib import Path
+from breach_check import report
+
 
 COMMON_FILE = Path(__file__).with_name("common.txt")
 KEYBOARD_SEQS = ["qwerty", "asdf", "zxcv", "qazwsx", "1qaz", "1234", "4321", "abcd"]
@@ -83,3 +85,5 @@ if __name__ == "__main__":
     print(f"Patterns: {', '.join(r['patterns']) or 'none'}")
     print(f"Rating: {r['rating']}")
     print(f"Time to crack: {crack_time(r['entropy_bits'])}")
+    print(f"Breaches check: {report(pw)}")
+    
