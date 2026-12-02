@@ -49,3 +49,32 @@ python -m unittest -v
 
 ### Error handling
 If offline or the request times out (5 seconds), the tool shows a friendly message instead of crashing.
+
+## Week 4: Passphrase Generator and Web UI
+
+### Features
+- Generates passphrases (3 to 10 words) with a custom separator, optional capital letters and an optional number
+- Web UI (Streamlit) to check a password: rating, entropy, time to crack and breach status
+- Every generated passphrase is run through the strength and breach checks
+
+### How it works
+- Words are picked with Python's `secrets.choice`, not `random`. `secrets` is designed for security, while `random` is predictable.
+- The word list has 256 words, so each word adds 8 bits of entropy. 5 words gives 40 bits, and 8 words gives 64 bits.
+- Breach check: only the first 5 characters of the password's SHA-1 hash are sent (k-anonymity), so the password never leaves your computer.
+
+### Privacy notes
+- The password box is hidden (`type="password"`).
+- Passwords are never logged or written to files. A test checks that the app has no logging or file writes.
+- Use sample passwords only when demoing.
+
+### Setup
+pip install -r requirements.txt
+python -m streamlit run app.py
+
+### Tests
+python -m unittest -v
+
+### Screenshots
+![Tests passing](week4-tests.png)
+![Breached password](week4-breached.png)
+![Generated passphrase](week4-generator.png)
